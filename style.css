@@ -231,14 +231,14 @@ nav a[aria-current]::after {
 .whats-new { color: var(--blue); display: inline-flex; align-items: center; gap: 4px; border-left: 1px solid var(--line); padding-left: 11px; font-weight: 500 }
 .whats-new .icon { width: 14px; height: 14px; stroke-width: 2.2 }
 h1 {
-  margin: 24px 0 4px -.045em;
-  font-size: clamp(68px,7.2vw,103px);
+  margin: 24px 0 14px -.045em;
+  font-size: min(6.9vw, 94px);
   line-height: 1;
   letter-spacing: -.065em;
 }
 h1 span {
   display: inline-block;
-  font: italic 490 1.055em/.95 var(--italic);
+  font: italic 490 .95em/.95 var(--italic);
   letter-spacing: -.032em;
   word-spacing: .035em;
   padding: .16em .1em .05em .03em;
@@ -593,7 +593,7 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   .brand img { width: 38px; height: 38px }
   .compact { min-height: 42px; padding-inline: 16px; font-size: 14px }
   .hero-inner { min-height: 560px }
-  h1 { font-size: 7.2vw; margin-block: 21px 9px }
+  h1 { margin-block: 21px 10px }
   .pitch p { font-size: 17px; max-width: 21em }
   .actions { gap: 9px; margin-top: 27px }
   .actions .button { padding-inline: 17px; font-size: 15px; gap: 8px; min-height: 52px }
@@ -650,14 +650,14 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
     position: absolute;
     inset: 0 0 auto;
     height: 280px;
-    background: var(--art) no-repeat min(calc(88vw - 600px), calc(50vw - 386px)) -40px / 1536px auto;
+    background: var(--art) no-repeat min(calc(88vw - 600px), calc(50vw - 386px)) -100px / 1536px auto;
     mask-image: linear-gradient(#000 68%, transparent);
     pointer-events: none;
   }
   .hero-inner { display: flex; flex-direction: column; padding-block: 38px 62px; gap: 40px }
   .pitch { text-align: center; width: 100% }
   .version { font-size: 12px; padding-block: 6px }
-  h1 { margin: 18px 0 8px; font-size: clamp(51px, 15vw, 78px); line-height: 1.01 }
+  h1 { margin: 18px 0 8px; font-size: min(14vw, 78px); line-height: 1.01 }
   .pitch p { font-size: clamp(16px,3.7vw,18px); margin-inline: auto; max-width: 23em; text-wrap: balance }
   .actions, .meta { justify-content: center }
   .actions { margin-top: 24px; gap: 10px }
