@@ -170,6 +170,8 @@ strong { font-weight: 600 }
 .brand img { filter: drop-shadow(0 3px 5px #0d73db21) }
 nav { gap: clamp(20px,2.5vw,38px); font-weight: 500; font-size: 15px; letter-spacing: -.014em }
 nav a { position: relative; padding-block: 12px; color: var(--navy) }
+.github { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap }
+.github .icon { width: 1em; height: 1em; stroke-width: 2.2 }
 nav a[aria-current] { color: var(--blue) }
 nav a[aria-current]::after {
   content: "";
@@ -499,6 +501,7 @@ code { font-size: 14px; overflow-wrap: anywhere }
 footer { border-top: 1px solid var(--line) }
 .foot { padding-block: 30px; gap: 30px; font-size: 14px; font-weight: 500; color: var(--ink) }
 .foot .brand { margin-right: auto; font-size: 26px; color: var(--navy) }
+.foot-links { display: flex; gap: inherit }
 .foot .circle { width: 40px; height: 40px }
 
 /* Dialogs */
@@ -574,6 +577,7 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
 }
 .button:active { transform: scale(.98) }
 @media (max-width: 1150px) {
+  nav { font-size: 14px; gap: 18px }
   :root { --gutter: 5%; --bar: 76px }
   .actions .button { padding-inline: 22px; font-size: 16px; min-height: 56px }
   .install-inner, .release { gap: 7% }
@@ -605,13 +609,15 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   .install .text-link { margin-left: 46px }
   .steps p, .changes ul { font-size: 15px }
 }
-@media (max-width: 850px) {
+@media (max-width: 920px) {
   .menu { display: inline-flex; width: 40px; height: 40px; border-color: transparent; margin: 0 -7px 0 9px }
   .bar-actions { margin-left: auto }
   .circle.menu { background: none }
   nav {
     display: none;
     flex-direction: column;
+    max-height: calc(100dvh - var(--bar));
+    overflow-y: auto;
     gap: 0;
     position: absolute;
     width: 100%;
@@ -670,8 +676,9 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   .release-version { font-size: 18px; margin-top: 20px }
   .release time { font-size: 15px }
   .foot { flex-wrap: wrap; justify-content: space-between; gap: 22px 10px; font-size: 13px }
-  .foot .brand { flex-basis: 65%; order: -2 }
-  .foot .circle { order: -1 }
+  .foot-links { order: 1; flex-basis: 100%; justify-content: space-between }
+  .foot .brand { font-size: 23px }
+  .foot .brand img { width: 31px; height: 31px }
   .policy p { font-size: 16px }
 }
 @media (max-width: 540px) {
