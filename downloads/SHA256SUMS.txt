@@ -1,1 +1,1 @@
-afba9ba6f9dc7801b562fff90edd6ee3585d83adac63f45cee0ec7313a437c00  Nouri-0.21.1-preview.apk
+afba9ba6f9dc7801b562fff90edd6ee3585d83adac63f45cee0ec7313a437c00  Nouri-preview.apk
