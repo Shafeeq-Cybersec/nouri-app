@@ -4,7 +4,7 @@
 
 Nouri is a private Android journal for meals, water and workouts. You can start without an account.
 
-**[Download Nouri Preview 0.21.1](https://github.com/Shafeeq-Cybersec/nouri-app/releases/download/v0.21.1/Nouri-preview.apk)** · Android 9 or later · 108.1 MB
+**[Download Nouri 0.21.2](https://github.com/Shafeeq-Cybersec/nouri-app/releases/download/v0.21.2/Nouri.apk)** · Android 9 or later · 108.1 MB
 
 [Android source code](https://github.com/Shafeeq-Cybersec/nouri-android) · [Installation guide](https://shafeeq-cybersec.github.io/nouri-app/#installation) · [Release notes](https://shafeeq-cybersec.github.io/nouri-app/#release) · [Privacy policy](https://shafeeq-cybersec.github.io/nouri-app/privacy.html) · [SHA-256 checksum](downloads/SHA256SUMS.txt)
 
