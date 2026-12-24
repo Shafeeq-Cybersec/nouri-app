@@ -2,3 +2,6 @@ _site/
 .release/
 *.apk
 *.aab
+alerts/.netlify/
+alerts/generated/
+alerts/node_modules/

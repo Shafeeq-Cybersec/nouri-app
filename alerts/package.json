@@ -1,0 +1,12 @@
+{
+  "name": "nouri-integrity-alerts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-site": "node prepare.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.15"
+  }
+}

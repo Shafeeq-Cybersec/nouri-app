@@ -1,0 +1,12 @@
+[build]
+  publish = "generated/public"
+  functions = "functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/schema.html"
+  to = "/404.html"
+  status = 404
+  force = true

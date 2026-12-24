@@ -25,6 +25,8 @@ The download page checks the APK’s size and SHA-256 in your browser before sav
 
 For a direct download, use the [GitHub release](https://github.com/Shafeeq-Cybersec/nouri-app/releases/tag/v0.22.0) and compare the SHA-256 manually. GitHub’s APK count covers requests to its release asset. Website downloads use a separate verified copy on GitHub Pages. No extra counter or tracking script is used.
 
+If a complete download from the live site fails its SHA-256 check, saving is blocked. The browser sends only the release version and failure type to the [alert service](alerts/README.md). The developer receives an email for the first confirmed report in a 15-minute window. This service has no role in approving a download. Interrupted transfers, successful downloads and local checks send no alert.
+
 [Android source code](https://github.com/Shafeeq-Cybersec/nouri-android) · [Installation guide](https://shafeeq-cybersec.github.io/nouri-app/#installation) · [Release notes](https://shafeeq-cybersec.github.io/nouri-app/#release) · [Privacy policy](https://shafeeq-cybersec.github.io/nouri-app/privacy.html) · [SHA-256 checksum](downloads/SHA256SUMS.txt)
 
 Scan to visit the download page on your phone.
