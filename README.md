@@ -4,7 +4,7 @@
 
 **Small habits. Lasting change.** Nouri is a private Android journal for meals, water and workouts. You can start without an account.
 
-**[Download Nouri 0.22.0](https://github.com/Shafeeq-Cybersec/nouri-app/releases/download/v0.22.0/Nouri.apk)** · Android 9 or later · 109.5 MB · Build 41
+**[Download Nouri 0.22.0](https://shafeeq-cybersec.github.io/nouri-app/#get)** · Android 9 or later · 109.5 MB · Build 41
 
 ## New in 0.22.0
 
@@ -21,7 +21,9 @@
 
 ## Install or update
 
-Install over the previous preview to keep your diary. Android asks you to approve installation. You can find the direct APK and its checksum on the [release page](https://github.com/Shafeeq-Cybersec/nouri-app/releases/tag/v0.22.0).
+The download page checks the APK’s size and SHA-256 in your browser before saving it. A mismatch blocks the save. Install over the previous preview to keep your diary. Android asks you to approve installation.
+
+For a direct download, use the [GitHub release](https://github.com/Shafeeq-Cybersec/nouri-app/releases/tag/v0.22.0) and compare the SHA-256 manually. GitHub’s APK count covers requests to its release asset. Website downloads use a separate verified copy on GitHub Pages. No extra counter or tracking script is used.
 
 [Android source code](https://github.com/Shafeeq-Cybersec/nouri-android) · [Installation guide](https://shafeeq-cybersec.github.io/nouri-app/#installation) · [Release notes](https://shafeeq-cybersec.github.io/nouri-app/#release) · [Privacy policy](https://shafeeq-cybersec.github.io/nouri-app/privacy.html) · [SHA-256 checksum](downloads/SHA256SUMS.txt)
 
@@ -30,3 +32,7 @@ Scan to visit the download page on your phone.
 <img src="downloads/nouri-qr.png" width="184" alt="QR code for the Nouri download page">
 
 This repository hosts the download website and public Android preview builds. The preview uses a separate package and a debug signing certificate. Screenshots use sample data.
+
+## Publishing the website
+
+Publish the APK to GitHub Releases first. Update the version, byte count and checksum on the page, `downloads/SHA256SUMS.txt`, release notes and screenshots together. The Pages workflow retrieves the versioned release, verifies it against both the manifest and the page, and stages the file under `downloads/<version>/Nouri.apk`. It reuses a cache keyed by SHA-256 to avoid fetching the APK on every deployment. Keep APKs out of Git.
