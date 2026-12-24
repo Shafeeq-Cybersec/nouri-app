@@ -126,6 +126,35 @@ photo.addEventListener('touchend', event => {
   touchStart = null;
 });
 
+// Keep the last image visible while its replacement loads on slower connections.
+const widgetChoices = all('[data-widget]');
+const stage = $('#widget-preview');
+const widgetImage = $('img', stage);
+const widgetDescription = $('p', stage);
+widgetChoices[0].dataset.description = widgetDescription.textContent;
+const balanceAlt = widgetImage.alt;
+let requestedWidget = widgetChoices[0];
+for (const choice of widgetChoices) {
+  choice.addEventListener('click', async () => {
+    requestedWidget = choice;
+    if (choice.getAttribute('aria-pressed') === 'true') return;
+    const image = new Image();
+    image.src = 'assets/widgets/' + choice.dataset.widget + '.png';
+    try { await image.decode(); } catch { return; }
+    if (requestedWidget !== choice) return;
+    widgetChoices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+    const title = choice.textContent.trim();
+    widgetImage.src = image.src;
+    widgetImage.alt = choice === widgetChoices[0] ? balanceAlt : title + ' widget with sample data';
+    $('h3', stage).textContent = title;
+    widgetDescription.textContent = choice.dataset.description;
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches && widgetImage.animate) {
+      widgetImage.animate([{ opacity: .4, transform: 'translateY(6px) scale(.98)' },
+        { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+    }
+  });
+}
+
 // Share the public release even from a local copy of the page.
 const apk = $('#apk');
 const downloadURL = apk.href;

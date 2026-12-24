@@ -168,7 +168,7 @@ strong { font-weight: 600 }
 [data-theme="night"] .theme .sun { display: block }
 .brand { gap: 10px; font-size: 32px; line-height: 1; letter-spacing: -.055em }
 .brand img { filter: drop-shadow(0 3px 5px #0d73db21) }
-nav { gap: clamp(20px,2.5vw,38px); font-weight: 500; font-size: 15px; letter-spacing: -.014em }
+nav { gap: clamp(20px,2.25vw,34px); font-weight: 500; font-size: 15px; letter-spacing: -.014em }
 nav a { position: relative; padding-block: 12px; color: var(--navy) }
 .github { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap }
 .github .icon { width: 1em; height: 1em; stroke-width: 2.2 }
@@ -337,6 +337,73 @@ h1 span {
   border-radius: 3px;
 }
 .rear .side-key { inset: 26% -2.05% auto auto; height: 8% }
+
+/* Widget picker. The previews are the images Android offers in the launcher. */
+.widgets {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: auto auto auto;
+  column-gap: 6%;
+  row-gap: 25px;
+  border-top: 1px solid var(--line);
+}
+.widget-heading { grid-column: 2 }
+.widget-heading p, .widget-guide { color: var(--ink); line-height: 1.65; text-wrap: pretty }
+.widget-heading p { margin-top: 14px; font-size: 17px; max-width: 44ch }
+.widget-stage {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  border-radius: 34px;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(180deg, transparent 30%, #0323401a 48%, #031c39ed 82%, #031a34),
+              var(--sky) var(--art) 77% center / cover;
+  color: #fff;
+}
+.widget-art { display: grid; place-items: center; flex: 1; padding: 8% 12% 6% }
+.widget-art img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 705 / 454;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px #02234454);
+}
+.widget-stage figcaption { padding: 0 8% 7% }
+.widget-stage h3 { font-size: clamp(24px,2.2vw,32px); letter-spacing: -.04em }
+.widget-stage p { margin-top: 8px; color: #ecf6ff; line-height: 1.55; min-height: 3.1em; text-wrap: pretty }
+.widget-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.widget-options button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: clamp(13px,1.08vw,15px);
+  font-weight: 500;
+  letter-spacing: -.025em;
+  transition: background-color .2s, border-color .2s, color .2s;
+}
+.widget-options svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.widget-options button:hover { border-color: var(--blue) }
+.widget-options button[aria-pressed="true"] { background: var(--accent-bg); color: var(--blue); border-color: currentColor }
+.widget-guide { font-size: 15px }
+.widget-guide strong { color: var(--navy) }
+.changes li a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px }
 
 /* Screenshot strip */
 .section { padding-block: clamp(60px,6vw,92px) }
@@ -576,8 +643,10 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   .scan-panel .qr-image:hover { transform: scale(1.035) }
 }
 .button:active { transform: scale(.98) }
-@media (max-width: 1150px) {
+@media (max-width: 1240px) {
   nav { font-size: 14px; gap: 18px }
+}
+@media (max-width: 1150px) {
   :root { --gutter: 5%; --bar: 76px }
   .actions .button { padding-inline: 22px; font-size: 16px; min-height: 56px }
   .install-inner, .release { gap: 7% }
@@ -609,7 +678,7 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   .install .text-link { margin-left: 46px }
   .steps p, .changes ul { font-size: 15px }
 }
-@media (max-width: 920px) {
+@media (max-width: 1040px) {
   .menu { display: inline-flex; width: 40px; height: 40px; border-color: transparent; margin: 0 -7px 0 9px }
   .bar-actions { margin-left: auto }
   .circle.menu { background: none }
@@ -632,6 +701,13 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   nav a[aria-current]::after { display: none }
   .actions .button { padding-inline: 13px; font-size: 14px }
   .meta { font-size: 12px }
+}
+@media (max-width: 940px) {
+  .widgets { column-gap: 4%; grid-template-columns: 1fr 1fr; row-gap: 18px }
+  .widget-stage p { min-height: 4.65em; font-size: 15px }
+  .widget-art { padding-inline: 8% }
+  .widget-options button { font-size: 12px }
+  .foot, .foot-links { gap: 16px }
 }
 @media (max-width: 760px) {
   :root { --gutter: 6%; --bar: 66px }
@@ -665,6 +741,15 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   .meta { margin-top: 15px; font-size: 13px }
   .devices { max-width: 465px; transform: translateX(-1%) }
   .section { padding-block: 48px }
+  .widgets { grid-template-columns: 1fr; max-width: 530px }
+  .widget-stage, .widget-heading { grid-column: 1; grid-row: auto }
+  .widget-stage { border-radius: 24px }
+  .widget-stage figcaption { padding: 0 6% 6% }
+  .widget-stage p { font-size: 14px; margin-top: 6px }
+  .widget-heading p { font-size: 16px; margin-top: 9px }
+  .widget-options button { min-height: 68px; padding: 8px 2px; font-size: clamp(11px,3vw,14px) }
+  .widget-options { gap: 6px }
+  .foot-links { flex-wrap: wrap; gap: 12px 18px }
   .gallery { padding-top: 36px }
   h2 { font-size: 34px }
   .screens { --gap: 14px; margin-top: 20px }
@@ -730,6 +815,7 @@ figcaption { margin-top: 14px; font-size: 16px; font-weight: 500 }
   * { transition: none !important }
 }
 @media (scripting: none) {
+  .widget-options { display: none }
   .menu, .theme, .controls, .gallery-track, .scan-panel > :not(noscript), [data-scan], [data-copy] { display: none }
   .screens { scrollbar-width: auto }
   .screens::-webkit-scrollbar { display: block }

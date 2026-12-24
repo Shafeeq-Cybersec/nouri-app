@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="assets/nouri.svg">
   <script src="theme.js"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=41">
 </head>
 <body class="privacy">
   <header class="topbar">
@@ -27,13 +27,23 @@
   </header>
   <main class="policy">
     <h1>Nouri <em>privacy policy</em></h1>
-    <p class="effective">Effective 23 December 2026 · Shafeeq</p>
+    <p class="effective">Effective 24 December 2026 · Shafeeq · Nouri 0.22.0</p>
 
     <h2>Contact</h2>
     <p>For privacy, support or deletion questions, email <a href="mailto:shafeeq.connect@gmail.com">shafeeq.connect@gmail.com</a>.</p>
 
     <h2>Your diary</h2>
     <p>Nouri works without an account. Your profile, goals, allergies, measurements, meals, photos, water, activity, weight, fasting records, drafts, notes, Coach history and settings are stored in the app’s private storage on this device. Nouri uses them to show your diary, reminders, estimates, progress and coaching. Widgets and notifications can display information outside the app. You can remove widgets or turn off notifications.</p>
+
+    <h2>Personalized plan</h2>
+    <p>If you save an estimate, Nouri stores your age at setup, sex, height, goal, activity and pace on this device and adds your starting weight to the diary. The calculation works offline. These details are included in diary backups. To remove the calculation inputs, use Settings → Personalized plan → Forget saved answers. This keeps your daily targets and diary records. Edit your goals separately in Settings and remove weigh-ins from your diary. Previously exported backups are unchanged.</p>
+
+    <h2>Widgets and reminders</h2>
+    <p>Home screen widgets can show your weight, goals, streaks and daily totals to anyone who can see your screen. The Water widget adds a drink when tapped. You can edit the entry in your diary or remove the widget from your launcher.</p>
+    <p>Reminders use your schedule and diary on this device. Notification access is optional. On Android 12 and later, you can allow Alarms &amp; reminders for more precise timing. If you turn off that access in Android settings, reopen Nouri to resume approximate scheduling. You can turn off reminders in Settings → Reminders.</p>
+
+    <h2>App updates</h2>
+    <p>The downloadable APK checks GitHub for new Nouri releases about once a day when online. You can turn off automatic checks in Settings → App updates and check manually. GitHub receives standard connection details such as your IP address. No diary data, advertising ID or personal profile is sent with a check. Update alerts are optional. Choosing Update now opens the APK download in your browser. Android asks you to approve installation.</p>
 
     <h2>Health Connect</h2>
     <p>With permission, Nouri reads steps, weight, exercise, meals and hydration to import the categories and dates you choose. You can preview imports and enable step refresh when Nouri opens. You may send an individual workout’s title, type and times to Health Connect.</p>
@@ -43,7 +53,8 @@
     <p>Nouri requests camera access for meal photos and barcode scans. You can also select a photo with the Android picker. Food scanning starts on your device.</p>
     <p>To avoid sending the same photo twice, Nouri can reuse up to 32 recent food estimates for seven days. It stores food names, amounts, nutrition, positions and an image fingerprint in private cache storage, without a second photo, your notes or your key. This cache stays out of backups. Open the estimate menu and choose “Forget this estimate” to remove a result. Clearing the app cache also removes estimates.</p>
     <p>You can send a photo and optional note to the displayed model provider for a nutrition estimate. If you turn on “Gemini if unsure”, Nouri automatically sends a new scan photo to Google Gemini when local recognition is uncertain. This uses your saved Gemini key and may cost money. Turn it off in the scanner or under Settings → Coach access.</p>
-    <p>On-device ML Kit analyzes labels, photos and barcodes. Google may receive SDK diagnostics such as device details, errors and performance metrics. Looking up a product sends its barcode and requested fields to Open Food Facts.</p>
+    <p>On-device ML Kit analyzes labels, photos and barcodes. Google may receive SDK diagnostics such as device details, errors and performance metrics. The barcode scanner automatically looks up a recognized number. Barcode camera frames and scanned nutrition labels stay on your device. For a new lookup or a refresh, Nouri sends the barcode and requested fields to Open Food Facts and may retrieve the product photo from its image service.</p>
+    <p>Nouri caches up to 80 recent listings and their thumbnails in private app cache storage for offline use. It removes entries older than 30 days on the next lookup. Android may clear them sooner. Settings → Barcode details → Clear barcode cache removes the cache and keeps your diary entries.</p>
     <p>Optional workout distance uses location while the timer is running and visible. Nouri stores distance without saving route coordinates. Device speech services can receive audio for transcription and text for playback and may process them online. Nouri does not retain microphone recordings.</p>
 
     <h2>Coach and meal estimates</h2>
@@ -74,6 +85,7 @@
       <a class="brand" href="index.html"><img src="assets/nouri.svg" width="34" height="34" alt="">Nouri</a>
       <div class="foot-links">
         <a href="index.html">Download APK</a>
+        <a href="index.html#widgets">Widgets</a>
         <a href="index.html#installation">Installation</a>
         <a href="index.html#release">Release notes</a>
       </div>
