@@ -17,7 +17,8 @@ export async function report(store, version, submit, wait = sleep) {
     previous ? { onlyIfMatch: previous.etag } : { onlyIfNew: true });
   if (!lock.modified) return 'unconfirmed';
 
-  await submit({ version, reason, time: new Date(now).toISOString(), receipt: incident.receipt });
+  const route = await submit({ version, reason, time: new Date(now).toISOString(), receipt: incident.receipt });
+  if (route === 'queued') return 'accepted';
   // A form HTTP success alone doesn't mean it passed spam filtering. Wait for
   // the verified submission event that triggers the developer email as well.
   for (const delay of [0, 300, 500, 800, 1200, 1800, 2200]) {
@@ -33,7 +34,9 @@ export async function acknowledge(store, version, fields) {
       typeof fields.receipt !== 'string' || fields.receipt.length !== 36) return false;
   const item = await store.getWithMetadata(version, { type: 'json' });
   if (!item || item.data.receipt !== fields.receipt) return false;
-  if (item.data.accepted) return true;
-  const result = await store.setJSON(version, { ...item.data, accepted: true }, { onlyIfMatch: item.etag });
+  if (item.data.accepted && item.data.delivery !== 'fallback') return true;
+  const complete = { ...item.data, accepted: true };
+  if (complete.delivery === 'fallback') complete.delivery = 'netlify';
+  const result = await store.setJSON(version, complete, { onlyIfMatch: item.etag });
   return result.modified;
 }

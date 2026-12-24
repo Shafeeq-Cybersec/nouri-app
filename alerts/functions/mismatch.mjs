@@ -1,5 +1,6 @@
 import { getStore } from '@netlify/blobs';
 import { report } from '../lib/incident.mjs';
+import { enqueue, submitForm } from '../lib/delivery.mjs';
 import settings from '../generated/inbox.json' with { type: 'json' };
 
 const origin = 'https://shafeeq-cybersec.github.io';
@@ -21,13 +22,8 @@ export default async (request, context) => {
   try {
     const store = getStore({ name: 'alerts', consistency: 'strong' });
     const status = await report(store, settings.version, async fields => {
-      const response = await fetch(new URL('/', context.site.url), {
-        method: 'POST', redirect: 'manual',
-        headers: { 'User-Agent': 'Nouri release integrity alerts' },
-        body: new URLSearchParams({ 'form-name': settings.inbox, ...fields }),
-        signal: AbortSignal.timeout(4000)
-      });
-      if (![200, 201, 302, 303].includes(response.status)) throw new Error('Form unavailable');
+      if (await enqueue(store, settings.version, fields.receipt)) return 'queued';
+      await submitForm(context.site.url, settings.inbox, fields);
     });
     return Response.json({ status }, { headers, status: status === 'unconfirmed' ? 503 : 200 });
   } catch {
